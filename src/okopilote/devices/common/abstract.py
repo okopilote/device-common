@@ -4,7 +4,9 @@ from abc import ABCMeta, abstractmethod, abstractproperty
 class AbstractBoiler(metaclass=ABCMeta):
     """Abstract base class for boilers"""
 
+    #
     # Mandatory properties
+    #
 
     @abstractproperty
     def accept_control(self):
@@ -17,24 +19,18 @@ class AbstractBoiler(metaclass=ABCMeta):
         raise NotImplementedError("Must have implemented this property")
 
     @abstractproperty
-    def delivering_heat(self):
-        """
-        True if the central heating system is delivering heat to rooms (water
-        circulator is running)
-        """
-        raise NotImplementedError("Must have implemented this property")
-
-    @abstractproperty
     def generating_heat(self):
         """True if the boiler is generating heat"""
         raise NotImplementedError("Must have implemented this property")
 
-    @abstractproperty
-    def heat_available(self):
-        """True if heat is immediatly available (without igniting the boiler)"""
-        raise NotImplementedError("Must have implemented this property")
-
+    #
     # Mandatory methods
+    #
+
+    @abstractmethod
+    def dump(self):
+        """Dump internal state as JSON"""
+        raise NotImplementedError("Must have implemented this property")
 
     @abstractmethod
     def force_heating(self, delta=0.0):
@@ -49,12 +45,37 @@ class AbstractBoiler(metaclass=ABCMeta):
         """Stop forcing the central heating system"""
         raise NotImplementedError("Must have implemented this method")
 
+    @abstractmethod
+    def enable_dry_run_mode(self):
+        """Enable dry run mode"""
+        raise NotImplementedError("Must have implemented this method")
+
+    #
     # Optional properties
+    #
 
     @abstractproperty
     def ambiant_temperature(self):
         """Temperature measured by the boiler's ambiant sensor, if any"""
-        raise NotImplementedError()
+        return None
+
+    @abstractproperty
+    def delivering_heat(self):
+        """
+        True if the central heating system is delivering heat to rooms (water
+        circulator is running)
+        """
+        return None
+
+    @abstractproperty
+    def heat_high(self):
+        """True if heat is high enough to be available without igniting the boiler"""
+        return None
+
+    @abstractproperty
+    def heat_very_high(self):
+        """True if heat is well above the high level, maybe near to overheating"""
+        return None
 
 
 class AbstractHumiditySensor(metaclass=ABCMeta):
